@@ -11,6 +11,9 @@ from dotenv import load_dotenv
 
 load_dotenv()  # Loads variables from .env file
 api_key = os.getenv('API_KEY')
+endpoint_value = os.getenv('ENDPOINT')
+version_o4 = os.getenv('o4_mini')
+version_gpt5 = os.getenv('gpt5_nano')
 
 # Load data and index
 @st.cache_data
@@ -30,14 +33,14 @@ model = load_model()
 
 # Initialize two Azure Open AI clients for different models
 client_o4_mini = AzureOpenAI(
-    api_version="2024-12-01-preview",
-    azure_endpoint="https://jrive-mfbuuxkd-eastus2.cognitiveservices.azure.com/",
+    api_version=version_o4,
+    azure_endpoint=endpoint_value,
     api_key=api_key
 )
 
 client_gpt5_nano = AzureOpenAI(
-    api_version="2025-04-01-preview",
-    azure_endpoint="https://jrive-mfbuuxkd-eastus2.cognitiveservices.azure.com/",
+    api_version=version_gpt5,
+    azure_endpoint=endpoint_value,
     api_key=api_key
 )
 
