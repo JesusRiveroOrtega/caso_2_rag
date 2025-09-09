@@ -6,6 +6,11 @@ from sentence_transformers import SentenceTransformer
 from openai import AzureOpenAI
 from sklearn.metrics.pairwise import cosine_similarity
 import time
+import os
+from dotenv import load_dotenv
+
+load_dotenv()  # Loads variables from .env file
+api_key = os.getenv('API_KEY')
 
 # Load data and index
 @st.cache_data
@@ -27,13 +32,13 @@ model = load_model()
 client_o4_mini = AzureOpenAI(
     api_version="2024-12-01-preview",
     azure_endpoint="https://jrive-mfbuuxkd-eastus2.cognitiveservices.azure.com/",
-    api_key="6uUS63gPZ0RFNghxvw45jiOMEz9EYvqGWPzj0Lpz9U6de4a6AgwRJQQJ99BIACHYHv6XJ3w3AAAAACOGC4MN"
+    api_key=api_key
 )
 
 client_gpt5_nano = AzureOpenAI(
     api_version="2025-04-01-preview",
     azure_endpoint="https://jrive-mfbuuxkd-eastus2.cognitiveservices.azure.com/",
-    api_key="6uUS63gPZ0RFNghxvw45jiOMEz9EYvqGWPzj0Lpz9U6de4a6AgwRJQQJ99BIACHYHv6XJ3w3AAAAACOGC4MN"
+    api_key=api_key
 )
 
 # Dictionary to map model selection to client and model name

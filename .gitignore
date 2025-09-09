@@ -1,2 +1,3 @@
 venv/
 datos/faiss_index
+.env
