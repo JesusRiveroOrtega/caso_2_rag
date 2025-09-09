@@ -76,7 +76,7 @@ st.sidebar.selectbox(
 )
 
 # Tabs
-tab1, tab2, tab3 = st.tabs(["Interpretación Caso", "Chat", "Probar Precisión"])
+tab1, tab2, tab3, tab4 = st.tabs(["Interpretación Caso", "Chat", "Probar Precisión", "Mejoras Futuras"])
 
 with tab1:
     st.markdown("""
@@ -372,3 +372,14 @@ with tab3:
             st.markdown(f"**Sentencia real:**\n {actual_resolution}")
             st.markdown(f"**Sentencia dada por el modelo:**\n {predicted_resolution}")
             st.markdown(f"**Similitud Coseno:**\n {similarity:.2f}%")
+
+with tab4:
+    st.title("Mejoras Futuras")
+    st.markdown("""
+        Algunas mejoras que se podrían plantear a este desarrollo son las siguientes:
+        - Empaquetar y preparar para desplegar la aplicación utilizando contenedores de Docker.
+        - Desplegar mediante Azure Web App Services o una instancia de AWS.
+        - No almacenar la base de datos vectorial localmente sino que conectarse con un almacenamiento cloud, como puede ser Azure Blob Storage o Amazon S3.
+        - Realizar pruebas automatizadas para verificar diferentes opciones de prompt.
+        - Hacer tunning de un modelo LLM con un conjunto de casos grande para que el modelo sea experto en leyes.
+    """)
