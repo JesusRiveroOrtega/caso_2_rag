@@ -272,7 +272,7 @@ with tab2:
 
                 distances, indices = index.search(query_embedding, k=3)
                 relevant_cases = df.iloc[indices[0]]
-                print(relevant_cases)
+
 
                 query_terms = prompt.lower().split()
                 filtered_cases = relevant_cases[
